@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#171716" />
     <meta name="description" content="李汶翰｜重庆大学建筑学硕士在读。ToB 产品、AI 实践与空间设计，涵盖京东 CRM、AIGC 风格化模型及个人作品。" />
-    <title>李汶翰 / Portfolio</title>
+    <title>李汶翰 / Portfolio · 简约配色版</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
     <script src="./layout.js"></script>
     <link rel="stylesheet" href="./styles.css?v=hero-orbit-20261103" />
+    <link rel="stylesheet" href="./fonts-refined.css" />
+    <link rel="stylesheet" href="./refined.css" />
   </head>
   <body>
     <div class="noise" aria-hidden="true"></div>
@@ -49,6 +51,7 @@
 
     <main>
       <section class="hero section-wrap" aria-labelledby="hero-title">
+        <div class="hero-content">
         <div class="hero-intro reveal">
           <p class="eyebrow"><span class="eyebrow-dot"></span>产品 / AI / 建筑</p>
           <h1 id="hero-title"><span>从空间</span><br /><strong>到产品</strong></h1>
@@ -61,7 +64,10 @@
         </div>
         <div class="hero-stage avatar-stage" aria-label="李汶翰的动态人物形象">
           <div class="hero-ring ring-one" aria-hidden="true"></div>
-          <div class="hero-ring ring-two" aria-hidden="true"></div>
+          <svg class="hero-orbits" viewBox="0 0 600 600" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <g class="hero-orbit-back"><path data-hero-ring="0-back" /><path data-hero-ring="1-back" /></g>
+            <g class="hero-orbit-front"><path data-hero-ring="0-front" /><path data-hero-ring="1-front" /></g>
+          </svg>
           <div class="avatar-card">
             <div class="avatar-topline"><span class="avatar-dot" aria-hidden="true"></span> ME, IN MOTION <span>01 / LI WENHAN</span></div>
             <div class="avatar-screen">
@@ -70,13 +76,14 @@
                 <source src="./assets/avatar-motion.mp4" type="video/mp4" />
                 你的浏览器暂不支持视频播放。
               </video>
+              <canvas class="avatar-video-canvas" aria-hidden="true"></canvas>
               <span class="avatar-hello" aria-hidden="true"><span class="avatar-greeting"><span class="avatar-greeting-text">Hi, I'm Wenhan.</span></span> <b>↗</b></span>
             </div>
             <p class="avatar-nameplate">李汶翰-简介</p>
           </div>
           <p id="avatar-description" class="avatar-caption">建筑的观察力，产品的行动力。<span>PERSONAL AVATAR / 2026</span></p>
         </div>
-        <div class="hero-side-note">SCROLL TO EXPLORE <span>↘</span></div>
+        </div>
       </section>
 
       <section class="marquee-band" aria-label="个人关键词">
@@ -91,7 +98,6 @@
           <div class="about-copy-grid">
             <p class="large-copy">从建筑与空间设计到产品工作，我关注真实用户如何行动、问题在哪里发生。曾参与京东地勤 CRM 陌生拜访能力从 0 到 1 的建设，经历业务调研、原型与 PRD、研发协同及上线推广的完整流程。持续实践 Vibe Coding、沉淀工作 Skill，将 AI 用于需求分析、原型搭建和数据分析。</p>
             <div class="about-details">
-              <p>目前就读于<br /><strong>重庆大学 · 建筑学硕士</strong></p>
               <p>关注方向<br /><strong>ToB 产品 / AI 产品</strong></p>
               <p>个人特长<br /><strong>摄影 / 建模 / 影像后期 / Vibecoding / 抽象思维</strong></p>
             </div>
@@ -103,18 +109,16 @@
       <section class="education section-wrap" id="education">
 <button class="section-label fold-toggle" type="button" aria-expanded="true" aria-controls="education-panel"><span>02</span><span class="fold-title">学校</span><span class="fold-symbol" aria-hidden="true">+</span></button>
 <div class="fold-panel" id="education-panel"><div class="fold-content"><div class="education-card reveal">
-    <div class="education-year">2025.09 — 2028.06<br /><small>在读 · 预计毕业</small></div>
+    <div class="education-year">2025.09 — 2028.06</div>
     <div class="education-main"><h3>重庆大学</h3><p>建筑学 · 硕士 / 985</p></div>
     <div class="education-meta"><span>GPA 4.5 / 5.0</span><span>CHONGQING UNIVERSITY</span></div>
-    <div class="education-stamp" aria-hidden="true">C<br />Q<br />U</div>
   </div>
   <div class="education-card reveal">
     <div class="education-year">2020.09 — 2025.06</div>
     <div class="education-main"><h3>湖南大学</h3><p>建筑学 · 学士 / 985</p></div>
     <div class="education-meta"><span>GPA 3.3 / 5.0</span><span>HUNAN UNIVERSITY</span></div>
-    <div class="education-stamp" aria-hidden="true">H<br />N<br />U</div>
   </div>
-  <div class="campus reveal"><h3>校园参与</h3><ul>
+  <div class="campus reveal"><h3>校园经历</h3><ul>
     <li><span>组织委员</span><small>2025.09 — 2027.12</small></li>
     <li><span>中国建筑学会学生分会 · 会员</span><small>2025.09 — 2028.06</small></li>
     <li><span>重庆大学党委研究生工作部 · 助管</span><small>2025.09 — 2026.06</small></li>
@@ -124,7 +128,7 @@
       <section class="experience section-wrap section-grid" id="experience">
 <button class="section-label fold-toggle" type="button" aria-expanded="true" aria-controls="experience-panel"><span>03</span><span class="fold-title">实习经历</span><span class="fold-symbol" aria-hidden="true">+</span></button>
 <div class="fold-panel" id="experience-panel"><div class="fold-content"><div class="timeline reveal">
-    <article class="timeline-item" tabindex="0" role="button" data-experience="baidu" aria-haspopup="dialog" aria-controls="experience-dialog" aria-label="查看百度实习详情"><div class="timeline-date">2026.08 — 2027.02<br /><small>进行中 · 预计结束</small></div><div class="timeline-dot"></div><div class="timeline-body"><h3>百度</h3><p class="role">产品经理 · 数字阅读业务平台</p><p>参与平台产品功能建设，与需求方沟通并挖掘业务需求。梳理内容生产入库、分发到收益结算的全链路流程，协调研发、测试、设计与运营资源，推动功能落地及线上内容维护。</p><div class="timeline-tags"><span>平台产品</span><span>业务流程优化</span><span>跨团队协同</span></div><span class="experience-detail-hint">查看详情 <span aria-hidden="true">↗</span></span></div></article>
+    <article class="timeline-item" tabindex="0" role="button" data-experience="baidu" aria-haspopup="dialog" aria-controls="experience-dialog" aria-label="查看百度实习详情"><div class="timeline-date">2026.08 — 2026.12</div><div class="timeline-dot"></div><div class="timeline-body"><h3>百度</h3><p class="role">产品经理 · 数字阅读业务平台</p><p>参与平台产品功能建设，与需求方沟通并挖掘业务需求。梳理内容生产入库、分发到收益结算的全链路流程，协调研发、测试、设计与运营资源，推动功能落地及线上内容维护。</p><div class="timeline-tags"><span>平台产品</span><span>业务流程优化</span><span>ToB</span></div><span class="experience-detail-hint">查看详情 <span aria-hidden="true">↗</span></span></div></article>
     <article class="timeline-item" tabindex="0" role="button" data-experience="aigc" aria-haspopup="dialog" aria-controls="experience-dialog" aria-label="查看建筑学长实习详情"><div class="timeline-date">2026.04 — 2026.07</div><div class="timeline-dot"></div><div class="timeline-body"><h3>建筑学长</h3><p class="role">建筑学长 · AIGC 模型训练 / Prompt 工程</p><p>负责建筑与室内两个赛道的风格化需求梳理、Prompt 设计和模型效果验证。基于 FLUX 底座独立训练并上线 8 个室内设计风格 LoRA 模型，将训练流程沉淀为可复用 SOP。</p><div class="timeline-tags"><span>FLUX / LoRA</span><span>Prompt 工程</span><span>训练 SOP</span></div><span class="experience-detail-hint">查看详情 <span aria-hidden="true">↗</span></span></div></article>
     <article class="timeline-item" tabindex="0" role="button" data-experience="jd" aria-haspopup="dialog" aria-controls="experience-dialog" aria-label="查看京东实习详情"><div class="timeline-date">2025.03 — 2025.07</div><div class="timeline-dot"></div><div class="timeline-body"><h3>京东</h3><p class="role">产品经理 · 地勤 CRM 平台</p><p>参与陌生拜访功能从 0 到 1 的建设，深入一线调研，负责业务流程、原型方案与 PRD，协同研发测试并参与推广。上线能力覆盖集团 3000+ BD，连接一线拜访与管理侧过程监控。</p><div class="timeline-tags"><span>ToB 产品</span><span>App / PC 双端</span><span>上线推广</span></div><span class="experience-detail-hint">查看详情 <span aria-hidden="true">↗</span></span></div></article>
   </div></div></div>
@@ -134,35 +138,35 @@
   <div class="section-heading reveal"><div><div class="section-kicker">04 / SELECTED PROJECTS</div><h2>项目经历</h2></div><p class="heading-note">从业务问题出发，<br />走完一条交付路径。</p></div>
   <div class="project-toolbar"><span>SELECTED WORK · 向左探索</span><div class="project-carousel-controls"><button type="button" id="projects-prev" aria-label="查看上一个项目">←</button><button type="button" id="projects-next" aria-label="查看下一个项目">→</button></div></div>
   <div class="project-grid" id="project-track" role="region" aria-label="向左滚动的项目展示，可横向滑动" tabindex="0">
+    <article class="project-card reveal delay-2">
+      <div class="project-visual visual-lime project-summary"><span class="project-number">01 / AI AGENT</span><strong>Carpet</strong><p>车宠<br />养成系 Agent</p><span class="visual-label">AI 先锋未来人才大赛</span></div>
+      <div class="project-info"><div><h3>Carpet 车宠</h3><p>懂车帝命题赛道 · C 端 AI 应用</p></div></div>
+      <div class="project-metrics"><span><b>40</b>全国 40 强</span><span><b>Agent</b>基于原 AI 小懂升级</span></div>
+      <button class="project-open text-link" data-project="carpet">查看项目简介 <span>↗</span></button>
+    </article>
     <article class="project-card project-feature reveal">
-      <div class="project-visual visual-red project-summary"><span class="project-number">01 / TO B</span><strong>0 → 1</strong><p>陌生拜访<br />从线下到线上</p><span class="visual-label">JD · CRM</span></div>
+      <div class="project-visual visual-red project-summary"><span class="project-number">02 / TO B</span><strong>CRM</strong><p>陌生拜访<br />从线下到线上</p><span class="visual-label">JD · CRM</span></div>
       <div class="project-info"><div><h3>京东地勤 CRM · 陌生拜访</h3><p>App 作业流程 × PC 管理看板</p></div></div>
       <div class="project-metrics"><span><b>3000+</b>覆盖 BD</span><span><b>4000</b>日均有效拓店线索</span></div>
       <button class="project-open text-link" data-project="jd">查看项目详情 <span>↗</span></button>
     </article>
     <article class="project-card reveal delay-1">
-      <div class="project-visual visual-blue project-summary"><span class="project-number">02 / AIGC</span><strong>8<span> MODELS</span></strong><p>建筑语境<br />转译为风格模型</p><span class="visual-label">FLUX · LoRA</span></div>
-      <div class="project-info"><div><h3>建筑 / 室内风格化模型</h3><p>从需求与 Prompt 到训练 SOP</p></div></div>
-      <div class="project-metrics"><span><b>8</b>风格化模型上线</span><span><b>SOP</b>标准化训练流程</span></div>
-      <button class="project-open text-link" data-project="aigc">查看项目详情 <span>↗</span></button>
-    </article>
-    <article class="project-card reveal delay-2">
-      <div class="project-visual visual-lime project-summary"><span class="project-number">03 / AI AGENT</span><strong>Carpet</strong><p>车宠<br />养成系 Agent</p><span class="visual-label">AI 先锋未来人才大赛</span></div>
-      <div class="project-info"><div><h3>Carpet 车宠</h3><p>懂车帝命题赛道 · C 端 AI 应用</p></div></div>
-      <div class="project-metrics"><span><b>40</b>全国 40 强</span><span><b>Agent</b>基于原 AI 小懂升级</span></div>
-      <button class="project-open text-link" data-project="carpet">查看项目简介 <span>↗</span></button>
-    </article>
-    <article class="project-card reveal delay-1">
-      <div class="project-visual visual-blue project-summary"><span class="project-number">04 / CMS</span><strong>0 → 1</strong><p>敏捷物料测试<br />从分散到平台化</p><span class="visual-label">CMS · 数字阅读</span></div>
+      <div class="project-visual visual-lavender project-summary"><span class="project-number">03 / CMS</span><strong>0 → 1</strong><p>敏捷物料测试<br />从分散到平台化</p><span class="visual-label">CMS · 数字阅读</span></div>
       <div class="project-info"><div><h3>CMS 敏捷物料测试平台</h3><p>Prompt 管理 × 物料测试 × 质量审核</p></div></div>
       <div class="project-metrics"><span><b>661</b>条 Prompt 沉淀</span><span><b>90%</b>单批生产耗时下降</span></div>
       <button class="project-open text-link" data-project="cmsMaterials">查看项目详情 <span>↗</span></button>
     </article>
     <article class="project-card reveal delay-2">
-      <div class="project-visual visual-red project-summary"><span class="project-number">05 / CMS</span><strong>V3</strong><p>插屏广告管理<br />服务端统一调度</p><span class="visual-label">CMS · AD CONTROL</span></div>
+      <div class="project-visual visual-mint project-summary"><span class="project-number">04 / CMS</span><strong>V3</strong><p>插屏广告管理<br />服务端统一调度</p><span class="visual-label">CMS · AD CONTROL</span></div>
       <div class="project-info"><div><h3>CMS 插屏广告管理 V3</h3><p>广告路由与频控统一配置</p></div></div>
       <div class="project-metrics"><span><b>0.00%</b>charge 指标持平</span><span><b>全渠道</b>服务端生效</span></div>
       <button class="project-open text-link" data-project="cmsInterstitial">查看项目详情 <span>↗</span></button>
+    </article>
+    <article class="project-card reveal delay-1">
+      <div class="project-visual visual-blue project-summary"><span class="project-number">05 / AIGC</span><strong>8<span> MODELS</span></strong><p>建筑语境<br />转译为风格模型</p><span class="visual-label">FLUX · LoRA</span></div>
+      <div class="project-info"><div><h3>建筑 / 室内风格化模型</h3><p>从需求与 Prompt 到训练 SOP</p></div></div>
+      <div class="project-metrics"><span><b>8</b>风格化模型上线</span><span><b>SOP</b>标准化训练流程</span></div>
+      <button class="project-open text-link" data-project="aigc">查看项目详情 <span>↗</span></button>
     </article>
   </div>
 </section>
@@ -176,6 +180,7 @@
     <article class="publication award-entry" tabindex="0"><span class="section-kicker">DESIGN / AWARD</span><h3>辽宁省轻量化用关键金属结构材料重点实验室 Logo 设计</h3><p>三等奖</p></article>
     <article class="publication award-entry" tabindex="0"><span class="section-kicker">CAMPUS / RECOGNITION</span><h3>湖南大学建筑与规划学院 · 优秀志愿者</h3></article>
     <div class="publication" tabindex="0"><span class="section-kicker">RESEARCH / 论文发表</span><h3 lang="en">Research on Low-carbon Old City Renewal Strategies Based on the Theory of Chimney Effect</h3><p>发表于第十三届建筑与环境可持续发展国际会议</p></div>
+    <div class="publication" tabindex="0"><span class="section-kicker">RESEARCH / 论文发表</span><h3>高校临湖空间下垫面材料热舒适影响及微更新策略</h3><p>发表于《城市建筑空间》</p></div>
   </div></div></div>
 </section>
 
@@ -301,6 +306,7 @@
     <script src="./enhancements.js"></script>
     <script src="./ray-menu.js"></script>
     <script src="./sphere-orbits.js"></script>
+    <script src="./hero-orbits.js"></script>
   <script src="./photography.js"></script>
   </body>
 </html>

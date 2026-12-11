@@ -1,7 +1,9 @@
 (() => {
   const video = document.querySelector('#avatar-video');
   const screen = video?.closest('.avatar-screen');
-  if (!video || !screen) return;
+  const canvas = screen?.querySelector('.avatar-video-canvas');
+  const context = canvas?.getContext('2d', { alpha: false });
+  if (!video || !screen || !canvas || !context) return;
   video.defaultMuted = true;
   video.muted = true;
   video.autoplay = true;
@@ -13,35 +15,44 @@
   let visible = true;
   let reloads = 0;
   let generation = 0;
-  let framePending = false;
+  let frameRequest = null;
+  let painted = false;
   let lastTime = video.currentTime;
   let lastProgress = performance.now();
-  const showPoster = () => screen.classList.remove('has-video-frame');
+  const showPoster = () => { if (!painted) screen.classList.remove('has-video-frame'); };
 
-  function awaitFrame() {
-    if (framePending) return;
-    framePending = true;
+  function paintFrame() {
+    if (frameRequest !== null) return;
     const token = generation;
     const reveal = () => {
       if (token !== generation) return;
-      framePending = false;
-      if (!video.paused && !video.error && video.readyState >= 2) {
+      frameRequest = null;
+      if (!video.error && video.readyState >= 2 && video.videoWidth && video.videoHeight) {
+        if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+        }
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        painted = true;
+        screen.dataset.videoFrames = String(Number(screen.dataset.videoFrames || 0) + 1);
         screen.classList.add('has-video-frame');
       }
+      if (!video.paused && !video.ended && visible && !document.hidden) paintFrame();
     };
-    if (typeof video.requestVideoFrameCallback === 'function') video.requestVideoFrameCallback(reveal);
-    else requestAnimationFrame(reveal);
+    frameRequest = typeof video.requestVideoFrameCallback === 'function'
+      ? video.requestVideoFrameCallback(reveal)
+      : requestAnimationFrame(reveal);
   }
 
   function start(userGesture = false) {
     if (userGesture) blocked = false;
     if (document.hidden || !visible || blocked || pending || video.error) return;
-    if (!video.paused) { awaitFrame(); return; }
+    if (!video.paused) { paintFrame(); return; }
     pending = true;
     const token = generation;
     try {
       Promise.resolve(video.play()).then(() => {
-        if (token === generation) awaitFrame();
+        if (token === generation) paintFrame();
       }).catch(error => {
         if (token !== generation) return;
         showPoster();
@@ -61,14 +72,19 @@
     reloads++;
     generation++;
     pending = false;
-    framePending = false;
+    if (frameRequest !== null) {
+      if (typeof video.cancelVideoFrameCallback === 'function') video.cancelVideoFrameCallback(frameRequest);
+      else cancelAnimationFrame(frameRequest);
+    }
+    frameRequest = null;
     lastTime = 0;
     lastProgress = performance.now();
     video.load();
     start();
   }
 
-  video.addEventListener('playing', () => { lastProgress = performance.now(); awaitFrame(); });
+  video.addEventListener('playing', () => { lastProgress = performance.now(); paintFrame(); });
+  video.addEventListener('seeked', paintFrame);
   video.addEventListener('canplay', () => start());
   video.addEventListener('loadeddata', () => start());
   video.addEventListener('emptied', showPoster);
